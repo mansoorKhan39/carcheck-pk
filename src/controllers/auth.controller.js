@@ -41,3 +41,21 @@ exports.login = async (req, res) => {
 exports.me = async (req, res) => {
   res.json({ user: publicUser(req.user) });
 };
+
+// FR-07 / NFR-22: delete the account and everything linked to it.
+const Report = require('../models/Report');
+const Subscription = require('../models/Subscription');
+const { deleteReportData } = require('../services/cleanup');
+
+exports.deleteAccount = async (req, res) => {
+  const { password } = z.object({ password: z.string().min(1) }).parse(req.body);
+  if (!(await bcrypt.compare(password, req.user.passwordHash))) {
+    return res.status(401).json({ error: 'INVALID_CREDENTIALS' });
+  }
+  const ids = await Report.find({ userId: req.user._id }).distinct('_id');
+  await deleteReportData(ids);
+  await Report.deleteMany({ userId: req.user._id });
+  await Subscription.deleteMany({ userId: req.user._id });
+  await req.user.deleteOne();
+  res.json({ deleted: true });
+};

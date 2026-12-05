@@ -8,5 +8,6 @@ const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).cat
 router.post('/register', wrap(c.register));
 router.post('/login', wrap(c.login));
 router.get('/me', auth, wrap(c.me));
+router.delete('/account', auth, wrap(c.deleteAccount)); // FR-07
 
 module.exports = router;

@@ -1,13 +1,17 @@
 {
   "name": "carcheck-backend",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "main": "src/server.js",
   "scripts": {
     "dev": "node --watch src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "test": "node --test",
+    "import-listings": "node scripts/import-listings.js"
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",

@@ -28,6 +28,8 @@ app.use('/api/v1', async (req, res, next) => {
 
 app.get('/api/v1/health', (req, res) => res.json({ status: 'ok', db: 'connected' }));
 app.use('/api/v1/auth', require('./routes/auth.routes'));
+app.use('/api/v1/listings', require('./routes/listing.routes'));
+app.use('/api/v1/reports', require('./routes/report.routes'));
 
 app.use(notFound);
 app.use(errorHandler);
